@@ -1,0 +1,13 @@
+FROM ubuntu:noble
+ENV LANG C.UTF-8
+RUN apt update -y && apt install -y imagemagick libncurses6 wget build-essential checkinstall zlib1g-dev openssl
+
+RUN useradd -u 5000 app
+
+RUN mkdir /app
+
+WORKDIR /app
+
+ENV HOME=/app
+
+RUN chown -R app:app /app

@@ -1,0 +1,57 @@
+services:
+  db:
+    image: 'postgres:19.0-alpine'
+    volumes:
+      - 'db_data:/var/lib/postgresql/data'
+    environment:
+      - POSTGRES_PASSWORD=postgres
+    ports:
+      - '5432:5432'
+  valkey:
+    image: docker.io/bitnami/valkey:9.2.2
+    environment:
+      # ALLOW_EMPTY_PASSWORD is recommended only for development.
+      - ALLOW_EMPTY_PASSWORD=yes
+      - VALKEY_DISABLE_COMMANDS=FLUSHDB,FLUSHALL
+    ports:
+      - '6379:6379'
+    volumes:
+      - 'valkey_data:/bitnami/valkey/data'
+  api:
+    build:
+      context: './backend'
+      dockerfile: Dockerfile.development
+    env_file:
+      - '.env'
+    command: mix phx.server
+    volumes:
+      - ./backend:/api
+      - /api/deps
+      - /api/_build
+    depends_on:
+      - db
+      - valkey
+      - meilisearch
+    environment:
+      - PORT=4100
+    ports:
+      - '4100:4100' # api
+  meilisearch:
+    image: 'getmeili/meilisearch:v1.60.1'
+    ports:
+      - '7700:7700'
+    volumes:
+      - meilisearch_data:/meili_data
+    environment:
+      - MEILI_NO_ANALYTICS=true
+      - MEILISEARCH_ENDPOINT=http://localhost:7700
+      - MEILISEARCH_API_KEY=kXGs1I3kTGiskq0ygn8MuO5Fq-wYmeL-r-orn1Nr_3g
+
+volumes:
+  db_data:
+  meilisearch_data:
+  valkey_data:
+
+networks:
+  default:
+    name: horde
