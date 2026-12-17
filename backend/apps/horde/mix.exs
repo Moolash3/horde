@@ -37,28 +37,28 @@ defmodule Horde.MixProject do
     [
       {:argon2_elixir, "~> 4.0"},
       {:bandit, "~> 1.12"},
-      {:bcrypt_elixir, "~> 3.1"},
       {:cachex, "~> 4.1.1"},
-      {:cloak, "~> 1.1"},
       {:cloak_ecto, "~> 1.2"},
+      {:cloak, "~> 1.1"},
       {:dataloader, "~> 2.0"},
       {:decimal, "~> 3.2.1"},
       {:dialyxir, "~> 1.4.6", only: [:dev, :test], runtime: false},
-      {:ecto_sql, "~> 3.15.0"},
       {:ecto_network, "~> 1.5.0"},
+      {:ecto_sql, "~> 3.15.0"},
       {:ex_crypto, "~> 0.10"},
       {:ex_machina, "~> 2.8", only: :test},
       {:expletive, "~> 0.1.6"},
       {:gettext, "~> 1.0"},
       {:joken, "~> 2.6"},
+      {:postgrex, "~> 0.23.0"},
+      {:redix, "~> 1.10.0"},
+      {:swoosh, "~> 1.30"},
       {:telemetry_metrics, "~> 1.0"},
       {:telemetry_poller, "~> 1.0"},
-      {:postgrex, "~> 0.23.0"},
-      {:swoosh, "~> 1.30"},
       {:telemetry, "~> 1.1"},
       {:timex, "~> 4.0"},
-      {:uniq, "~> 0.6"},
-      {:tzdata, "~> 1.2"}
+      {:tzdata, "~> 1.2"},
+      {:uniq, "~> 0.6"}
     ]
   end
 end

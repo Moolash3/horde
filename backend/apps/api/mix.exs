@@ -36,9 +36,13 @@ defmodule Api.MixProject do
   defp deps do
     [
       {:horde, in_umbrella: true},
-      {:absinthe, "1.11.0"},
-      {:absinthe_plug, "~> 1.5.9"},
+      {:absinthe, "1.14.2"},
+      {:absinthe_plug, "~> 1.6.1"},
       {:absinthe_relay, "~> 2.0.0"},
+      {:cors_plug,
+       git: "https://github.com/Tiltify/cors_plug",
+       ref: "ea1b0a2ca9dce960704ca1be60043f8775c8b817"},
+      {:guardian, "~> 2.5"},
       {:phoenix, "~> 1.8.19"},
       {:phoenix_live_dashboard, "~> 0.8.3"},
       {:swoosh, "~> 1.16"},
@@ -47,7 +51,8 @@ defmodule Api.MixProject do
       {:telemetry_poller, "~> 1.0"},
       {:jason, "~> 1.2"},
       {:dns_cluster, "~> 0.2.0"},
-      {:bandit, "~> 1.5"}
+      {:bandit, "~> 1.5"},
+      {:wax_, "~> 0.7.2"}
     ]
   end
 end
