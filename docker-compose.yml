@@ -2,16 +2,15 @@ services:
   db:
     image: 'postgres:19.0-alpine'
     volumes:
-      - 'db_data:/var/lib/postgresql/data'
+      - 'db_data:/var/lib/postgresql'
     environment:
       - POSTGRES_PASSWORD=postgres
     ports:
       - '5432:5432'
   valkey:
-    image: docker.io/bitnami/valkey:9.2.2
-    environment:
-      # ALLOW_EMPTY_PASSWORD is recommended only for development.
-      - ALLOW_EMPTY_PASSWORD=yes
+    image: docker.io/valkey/valkey:9.2.2
+    command: >
+      --requirepass "password"
     ports:
       - '6379:6379'
     volumes:

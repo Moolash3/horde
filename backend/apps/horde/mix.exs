@@ -49,6 +49,7 @@ defmodule Horde.MixProject do
       {:ex_machina, "~> 2.8", only: :test},
       {:expletive, "~> 0.1.6"},
       {:gettext, "~> 1.0"},
+      {:httpoison, "~> 3.0"},
       {:joken, "~> 2.6"},
       {:postgrex, "~> 0.23.0"},
       {:redix, "~> 1.10.0"},

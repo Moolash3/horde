@@ -36,6 +36,8 @@ defmodule Api.MixProject do
   defp deps do
     [
       {:horde, in_umbrella: true},
+      {:rate_limit, in_umbrella: true},
+      {:util, in_umbrella: true},
       {:absinthe, "1.14.2"},
       {:absinthe_plug, "~> 1.6.1"},
       {:absinthe_relay, "~> 2.0.0"},
@@ -45,8 +47,7 @@ defmodule Api.MixProject do
       {:guardian, "~> 2.5"},
       {:phoenix, "~> 1.8.19"},
       {:phoenix_live_dashboard, "~> 0.8.3"},
-      {:swoosh, "~> 1.16"},
-      {:req, "~> 0.5"},
+      {:req, "~> 0.7.5"},
       {:telemetry_metrics, "~> 1.0"},
       {:telemetry_poller, "~> 1.0"},
       {:jason, "~> 1.2"},

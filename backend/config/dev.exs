@@ -1,14 +1,16 @@
 import Config
 
-# Configure your database
-config :api, Api.Repo,
-  username: "postgres",
-  password: "postgres",
-  hostname: "localhost",
-  database: "api_dev",
+config :horde, Horde.Repo,
+  username: System.get_env("DB_USER"),
+  password: System.get_env("DB_PASS"),
+  database: "horde_development",
+  hostname: System.get_env("DB_HOST"),
+  prepare: :named,
+  parameters: [plan_cache_mode: "force_custom_plan"],
+  port: 5432,
+  pool_size: 2,
   stacktrace: true,
-  show_sensitive_data_on_connection_error: true,
-  pool_size: 10
+  show_sensitive_data_on_connection_error: true
 
 # For development, we disable any cache and enable
 # debugging and code reloading.
