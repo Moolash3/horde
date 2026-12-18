@@ -1,8 +1,27 @@
 defmodule ApiWeb.Router do
   use ApiWeb, :router
 
+  pipeline :browser do
+    plug :accepts, ["html"]
+    plug :fetch_session
+    plug :fetch_flash
+    plug :protect_from_forgery
+    plug :put_secure_browser_headers
+  end
+
   pipeline :api do
     plug :accepts, ["json"]
+    plug CORSPlug, origin: &Horde.Cors.origin/0
+  end
+
+  scope "/auth", ApiWeb do
+    pipe_through([:api])
+
+    get "/credential", CredentialController, :index
+    post "/credential", CredentialController, :validate
+
+    #    get "/register_key", RegisterKeyController, :index
+    # post "/register_key", RegisterKeyController, :validate
   end
 
   scope "/api", ApiWeb do

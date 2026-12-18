@@ -21,8 +21,8 @@ config :tzdata, :autoupdate, :disabled
 config :rate_limit, env: config_env()
 
 config :horde,
-  ecto_repos: [Horde.Repo],
-  release: false
+  host: System.get_env("HOST", "horde.ing"),
+  ecto_repos: [Horde.Repo]
 
 # Configure the endpoint
 config :api, ApiWeb.Endpoint,
@@ -56,7 +56,6 @@ config :phoenix, :json_library, JSON
 config :redix,
   redis_host: System.get_env("VALKEY_HOST", "valkey"),
   redis_password: System.get_env("VALKEY_PASSWORD")
-
 
 # Import application specifc config from each application
 for config <- "../apps/*/config/config.exs" |> Path.expand(__DIR__) |> Path.wildcard() do
