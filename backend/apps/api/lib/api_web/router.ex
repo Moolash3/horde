@@ -1,12 +1,37 @@
 defmodule ApiWeb.Router do
   use ApiWeb, :router
 
+  pipeline :browser do
+    plug(:accepts, ["html"])
+    plug(:fetch_session)
+    plug(:fetch_flash)
+    plug(:protect_from_forgery)
+    plug(:put_secure_browser_headers)
+  end
+
   pipeline :api do
-    plug :accepts, ["json"]
+    plug(:accepts, ["json"])
+    plug(CORSPlug, origin: &Horde.Cors.origin/0)
+    plug(Api.Plugs.Context)
+  end
+
+  scope "/auth", ApiWeb do
+    pipe_through([:api])
+
+    get("/credential", CredentialController, :index)
+    post("/credential", CredentialController, :validate)
+
+    get("/register_key", RegisterKeyController, :index)
+    post("/register_key", RegisterKeyController, :validate)
+
+    post("/register", RegistrationController, :index)
+    post("/register/validate", RegistrationController, :validate)
+
+    post("/logout", LogoutController, :index)
   end
 
   scope "/api", ApiWeb do
-    pipe_through :api
+    pipe_through(:api)
   end
 
   # Enable LiveDashboard and Swoosh mailbox preview in development
@@ -19,10 +44,10 @@ defmodule ApiWeb.Router do
     import Phoenix.LiveDashboard.Router
 
     scope "/dev" do
-      pipe_through [:fetch_session, :protect_from_forgery]
+      pipe_through([:fetch_session, :protect_from_forgery])
 
-      live_dashboard "/dashboard", metrics: ApiWeb.Telemetry
-      forward "/mailbox", Plug.Swoosh.MailboxPreview
+      live_dashboard("/dashboard", metrics: ApiWeb.Telemetry)
+      forward("/mailbox", Plug.Swoosh.MailboxPreview)
     end
   end
 end

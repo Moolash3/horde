@@ -19,6 +19,15 @@ config :api, ApiWeb.Endpoint,
   pubsub_server: ApiWeb.PubSub,
   live_view: [signing_salt: "eRrpHr9M"]
 
+config :api, ApiWeb.Guardian,
+  issuer: "ApiWeb",
+  secret_key: System.get_env("SECRET_KEY_BASE", "asdf"),
+  ttl: {1, :days}
+
+config :api, ApiWeb.AuthAccessPipeline,
+  module: Api.Guardian,
+  error_handler: ApiWeb.AuthErrorHandler
+
 config :absinthe,
   max_query_depth: 10
 

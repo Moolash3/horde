@@ -5,7 +5,7 @@ import Config
 # The MIX_TEST_PARTITION environment variable can be used
 # to provide built-in test partitioning in CI environment.
 # Run `mix help test` for more information.
-config :api, Api.Repo,
+config :horde, Horde.Repo,
   database: "horde_test#{System.get_env("MIX_TEST_PARTITION")}",
   username: System.get_env("DB_USER"),
   password: System.get_env("DB_PASS"),
@@ -24,7 +24,7 @@ config :api, ApiWeb.Endpoint,
   server: false
 
 # In test we don't send emails
-config :api, Api.Mailer, adapter: Swoosh.Adapters.Test
+config :horde, Horde.Mailer, adapter: Swoosh.Adapters.Test
 
 # Disable swoosh api client as it is only required for production adapters
 config :swoosh, :api_client, false
