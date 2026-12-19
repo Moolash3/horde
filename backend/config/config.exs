@@ -24,6 +24,11 @@ config :horde,
   host: System.get_env("HOST", "horde.ing"),
   ecto_repos: [Horde.Repo]
 
+config :horde, Horde.Repo,
+  migration_source: "ecto_schema_migrations",
+  prepare: :named,
+  parameters: [plan_cache_mode: "force_custom_plan"]
+
 # Configure the endpoint
 config :api, ApiWeb.Endpoint,
   secret_key_base: System.get_env("SECRET_KEY_BASE", "asdf"),
