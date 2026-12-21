@@ -12,7 +12,6 @@ defmodule ApiWeb.Router do
   pipeline :api do
     plug(:accepts, ["json"])
     plug(CORSPlug, origin: &Horde.Cors.origin/0)
-    plug(Api.Plugs.Context)
   end
 
   scope "/auth", ApiWeb do
