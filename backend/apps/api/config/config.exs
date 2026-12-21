@@ -31,6 +31,13 @@ config :api, ApiWeb.AuthAccessPipeline,
 config :absinthe,
   max_query_depth: 10
 
+config :wax_,
+  origin: System.get_env("URL", "http://localhost:4100"),
+  rp_id: :auto,
+  update_metadata: true,
+  allowed_attestation_types: [:basic, :uncertain, :attca, :self],
+  metadata_dir: "priv/fido2_metadata/"
+
 # Import environment specific config. This must remain at the bottom
 # of this file so it overrides the configuration defined above.
 import_config "#{config_env()}.exs"

@@ -24,6 +24,8 @@ defmodule Horde.DataCase do
       import Ecto.Changeset
       import Ecto.Query
       import Horde.DataCase
+      import Swoosh.TestAssertions
+      import Horde.Factory, except: [create: 1, create: 2, create_pair: 2, create_list: 3]
     end
   end
 

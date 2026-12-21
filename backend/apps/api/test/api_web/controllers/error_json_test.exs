@@ -1,4 +1,4 @@
-defmodule ApiWeb.ErrorJSONTest do
+defmodule ApiWeb.Controller.ErrorJSONTest do
   use ApiWeb.ConnCase, async: true
 
   test "renders 404" do

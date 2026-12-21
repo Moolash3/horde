@@ -45,7 +45,9 @@ defmodule ApiWeb.CredentialController do
       get_session(conn, :cred_id_aaguid_mapping) ||
         aaguid_credentials(credentials_from_user_id)
 
-    with {:ok, _} <-
+    with {:allow, _count} <-
+           RateLimit.Hammer.hit("credential_auth_rate:#{maybe_user_handle}", 5000, 5),
+         {:ok, _} <-
            Wax.authenticate(
              credential_id,
              authenticator_data_raw,
@@ -62,6 +64,11 @@ defmodule ApiWeb.CredentialController do
       |> json(%{token: jwt})
     else
       {:error, _error} ->
+        conn
+        |> put_status(422)
+        |> json(%{error: "Unable to authenticate."})
+
+      {:deny, _count} ->
         conn
         |> put_status(422)
         |> json(%{error: "Unable to authenticate."})

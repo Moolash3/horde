@@ -8,7 +8,7 @@ defmodule Horde.Application do
   def start(_type, _args) do
     children = [
       Horde.Repo,
-      Horde.Valut
+      Horde.Vault
     ]
 
     # See https://hexdocs.pm/elixir/Supervisor.html

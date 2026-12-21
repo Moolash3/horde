@@ -28,11 +28,23 @@ defmodule ApiWeb.ConnCase do
       import Plug.Conn
       import Phoenix.ConnTest
       import ApiWeb.ConnCase
+      import Swoosh.TestAssertions
+      import Horde.DataCase
+      import Horde.Factory
     end
   end
 
   setup tags do
-    Horde.DataCase.setup_sandbox(tags)
-    {:ok, conn: Phoenix.ConnTest.build_conn()}
+    pid = Ecto.Adapters.SQL.Sandbox.start_owner!(Horde.Repo, shared: not tags[:async])
+
+    on_exit(fn ->
+      Ecto.Adapters.SQL.Sandbox.stop_owner(pid)
+    end)
+
+    conn =
+      Phoenix.ConnTest.build_conn()
+      |> Plug.Test.init_test_session(%{})
+
+    {:ok, conn: conn}
   end
 end

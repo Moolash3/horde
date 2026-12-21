@@ -15,7 +15,7 @@ defmodule ApiWeb.Router do
   end
 
   scope "/auth", ApiWeb do
-    pipe_through([:api])
+    pipe_through([:browser, :api])
 
     get("/credential", CredentialController, :index)
     post("/credential", CredentialController, :validate)

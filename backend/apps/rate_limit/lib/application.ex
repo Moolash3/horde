@@ -17,7 +17,7 @@ defmodule RateLimit.Application do
   defp rate_limit() do
     case Application.fetch_env!(:rate_limit, :env) do
       :test ->
-        {RateLimit.Hammer, cleanup_interval: 60_000 * 10}
+        {RateLimit.Hammer, clean_period: 60_000 * 10}
 
       _ ->
         {RateLimit.Hammer,
