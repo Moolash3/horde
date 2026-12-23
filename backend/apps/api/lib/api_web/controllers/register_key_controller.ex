@@ -13,6 +13,7 @@ defmodule ApiWeb.RegisterKeyController do
 
         conn
         |> put_session(:challenge, challenge)
+        |> put_session(:user_id, user.id)
         |> put_status(200)
         |> json(%{
           challenge: Base.encode64(challenge.bytes),
@@ -57,14 +58,17 @@ defmodule ApiWeb.RegisterKeyController do
             )
 
             conn
-            |> put_flash(:info, "Key registered")
-            |> redirect(to: "/me")
+            |> put_status(200)
 
           {:error, _e} ->
             conn
             |> put_status(500)
             |> json(%{error: "Key registration failed"})
         end
+
+      _ ->
+        conn
+        |> put_status(403)
     end
   end
 end

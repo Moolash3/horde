@@ -6,4 +6,5 @@ defmodule Horde.Factory do
   use ExMachina.Ecto, repo: Horde.Repo
 
   defdelegate user_factory(user), to: Horde.UserFactory
+  defdelegate user_credential_factory(user), to: Horde.UserCredentialFactory
 end

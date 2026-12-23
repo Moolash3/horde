@@ -26,7 +26,7 @@ defmodule Horde.UserFactory do
 
   defp defaults() do
     %{}
-    |> Map.put(:name, ExMachina.sequence(Faker.Internet.user_name()))
+    |> Map.put(:username, ExMachina.sequence(Faker.Internet.user_name()))
     |> Map.put(:email, Faker.Internet.email())
   end
 end

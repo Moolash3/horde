@@ -16,8 +16,10 @@ defmodule Horde.User do
   @primary_key {:id, Uniq.UUID, autogenerate: true, version: 7}
   @foreign_key_type :binary_id
   schema "users" do
-    field(:email, Horde.Ecto.EncryptedBinary, redact: true)
+    field(:email, :string, redact: true)
     field(:username, :string)
+
+    has_many(:user_credentials, Horde.UserCredential)
 
     timestamps(type: :utc_datetime_usec)
   end

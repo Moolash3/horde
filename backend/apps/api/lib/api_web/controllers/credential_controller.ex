@@ -7,20 +7,38 @@ defmodule ApiWeb.CredentialController do
 
   require Ecto.Query
 
-  @spec index(conn :: Plug.Conn.t(), params :: term()) :: Plug.Conn.t()
-  def index(conn, _params) do
-    challenge = Wax.new_authentication_challenge()
+  @spec index(conn :: Plug.Conn.t(), params :: map()) :: Plug.Conn.t()
+  def index(conn, %{"email" => email}) do
+    case RateLimit.Hammer.hit("credential_auth_challenge_rate:#{email}", 5000, 5) do
+      {:allow, _count} ->
+        allow_credentials = allow_credentials(email)
+        challenge = Wax.new_authentication_challenge(allow_credentials: allow_credentials)
 
-    conn
-    |> put_session(:authentication_challenge, challenge)
-    |> put_status(200)
-    |> json(%{
-      with_webauthn: true,
-      challenge: Base.encode64(challenge.bytes),
-      rp_id: challenge.rp_id,
-      cred_ids: [],
-      status: 200
-    })
+        conn
+        |> put_session(:authentication_challenge, challenge)
+        |> put_status(200)
+        |> json(%{
+          with_webauthn: true,
+          challenge: Base.encode64(challenge.bytes),
+          rp_id: challenge.rp_id,
+          cred_ids: Enum.map(allow_credentials, fn {id, _cose_key} -> id end),
+          status: 200
+        })
+
+      _ ->
+        conn
+        |> put_status(422)
+        |> json(%{error: "Unable to authenticate."})
+    end
+  end
+
+  defp allow_credentials(email) do
+    Horde.User
+    |> Ecto.Query.join(:inner, [u], c in assoc(u, :user_credentials))
+    |> Ecto.Query.where([u], u.email == ^email)
+    |> Ecto.Query.select([_u, c], c)
+    |> Horde.Repo.all()
+    |> Enum.map(fn cred -> {cred.key_id, cred.cose_key} end)
   end
 
   @spec validate(conn :: Plug.Conn.t(), params :: map()) :: Plug.Conn.t()
@@ -37,13 +55,9 @@ defmodule ApiWeb.CredentialController do
     authenticator_data_raw = Base.decode64!(authenticator_data_b64)
     sig_raw = Base.decode64!(sig_b64)
     maybe_user_handle = Base.decode64!(maybe_user_handle_b64)
-
     challenge = get_session(conn, :authentication_challenge)
     credentials_from_user_id = credentials_from_user_id(maybe_user_handle)
-
-    cred_id_aaguid_mapping =
-      get_session(conn, :cred_id_aaguid_mapping) ||
-        aaguid_credentials(credentials_from_user_id)
+    cred_id_aaguid_mapping = aaguid_credentials(credentials_from_user_id)
 
     with {:allow, _count} <-
            RateLimit.Hammer.hit("credential_auth_rate:#{maybe_user_handle}", 5000, 5),
@@ -95,6 +109,8 @@ defmodule ApiWeb.CredentialController do
       {cred.key_id, cred.cose_key}
     end)
   end
+
+  defp check_authenticator_status(_credential_id, [], _challenge), do: :ok
 
   defp check_authenticator_status(credential_id, cred_id_aaguid_mapping, challenge) do
     case cred_id_aaguid_mapping[credential_id] do

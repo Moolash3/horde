@@ -47,4 +47,13 @@ defmodule ApiWeb.ConnCase do
 
     {:ok, conn: conn}
   end
+
+  @spec assign_current_user(conn :: Plug.Conn.t(), user :: Horde.User.t()) :: Plug.Conn.t()
+  def assign_current_user(%Plug.Conn{} = conn, %Horde.User{} = user) do
+    {:ok, token, _claims} = Api.Guardian.encode_and_sign(user)
+
+    conn
+    |> Guardian.Plug.put_current_token(token)
+    |> ApiWeb.Plugs.Context.call(nil)
+  end
 end

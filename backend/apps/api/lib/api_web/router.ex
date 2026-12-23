@@ -17,8 +17,8 @@ defmodule ApiWeb.Router do
   scope "/auth", ApiWeb do
     pipe_through([:browser, :api])
 
-    get("/credential", CredentialController, :index)
-    post("/credential", CredentialController, :validate)
+    post("/credential", CredentialController, :index)
+    post("/credential/validate", CredentialController, :validate)
 
     get("/register_key", RegisterKeyController, :index)
     post("/register_key", RegisterKeyController, :validate)
