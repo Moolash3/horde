@@ -24,9 +24,17 @@ defmodule Horde.User do
     timestamps(type: :utc_datetime_usec)
   end
 
-  @spec create_changeset(params :: map()) :: Ecto.Changeset.t()
+  @spec create_changeset(
+          params :: %{
+            required(:email) => String.t(),
+            required(:username) => String.t()
+          }
+        ) :: Ecto.Changeset.t()
   def create_changeset(params) do
     %__MODULE__{}
     |> Ecto.Changeset.cast(params, [:email, :username])
+    |> Ecto.Changeset.validate_required([:email, :username])
+    |> Ecto.Changeset.validate_length(:email, max: 255)
+    |> Ecto.Changeset.validate_length(:username, max: 255)
   end
 end
