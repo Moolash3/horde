@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict epc76EWn1fgh9LQORwiIEhHrUKnJA7VkAtkriCsTmNMRlDhOxsuS8wQKbw3oQb3
+\restrict 17XQ6RmqK1yvMAmqTgc4NZxt3jZ6pEGzTtJANITJUNrvfcx85ElVgpQr3YuXlcC
 
 -- Dumped from database version 19.0
 -- Dumped by pg_dump version 19.0 (Ubuntu 19.0-2.pgdg24.04+1)
@@ -36,6 +36,125 @@ COMMENT ON EXTENSION citext IS 'data type for case-insensitive character strings
 SET default_tablespace = '';
 
 SET default_table_access_method = heap;
+
+--
+-- Name: authors; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.authors (
+    id uuid NOT NULL,
+    name character varying(255) NOT NULL,
+    bio text,
+    avatar character varying(255),
+    type integer DEFAULT 1 NOT NULL,
+    inserted_at timestamp without time zone NOT NULL,
+    updated_at timestamp without time zone NOT NULL
+);
+
+
+--
+-- Name: book_edition_author_joins; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.book_edition_author_joins (
+    id uuid NOT NULL,
+    book_edition_id uuid NOT NULL,
+    author_id uuid NOT NULL,
+    inserted_at timestamp without time zone NOT NULL,
+    updated_at timestamp without time zone NOT NULL
+);
+
+
+--
+-- Name: book_editions; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.book_editions (
+    id uuid NOT NULL,
+    book_id uuid NOT NULL,
+    title character varying(255) NOT NULL,
+    format integer DEFAULT 1 NOT NULL,
+    page_count numeric,
+    published_at timestamp without time zone,
+    published_by character varying(255),
+    isbn character varying(255),
+    asin character varying(255),
+    language character varying(255),
+    cover character varying(255),
+    featured boolean DEFAULT true NOT NULL,
+    hidden boolean DEFAULT false NOT NULL,
+    inserted_at timestamp without time zone NOT NULL,
+    updated_at timestamp without time zone NOT NULL
+);
+
+
+--
+-- Name: book_genre_joins; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.book_genre_joins (
+    id uuid NOT NULL,
+    book_id uuid NOT NULL,
+    book_genra_id uuid NOT NULL,
+    inserted_at timestamp without time zone NOT NULL,
+    updated_at timestamp without time zone NOT NULL
+);
+
+
+--
+-- Name: book_genres; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.book_genres (
+    id uuid NOT NULL,
+    tag character varying(255) NOT NULL,
+    inserted_at timestamp without time zone NOT NULL,
+    updated_at timestamp without time zone NOT NULL
+);
+
+
+--
+-- Name: book_series; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.book_series (
+    id uuid NOT NULL,
+    title character varying(255) NOT NULL,
+    inserted_at timestamp without time zone NOT NULL,
+    updated_at timestamp without time zone NOT NULL
+);
+
+
+--
+-- Name: book_series_author_joins; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.book_series_author_joins (
+    id uuid NOT NULL,
+    book_series_id uuid NOT NULL,
+    author_id uuid NOT NULL,
+    inserted_at timestamp without time zone NOT NULL,
+    updated_at timestamp without time zone NOT NULL
+);
+
+
+--
+-- Name: books; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.books (
+    id uuid NOT NULL,
+    book_series_id uuid,
+    title character varying(255) NOT NULL,
+    description text,
+    short_description character varying(255),
+    published_at timestamp without time zone,
+    "order" numeric,
+    hidden boolean DEFAULT false NOT NULL,
+    inserted_at timestamp without time zone NOT NULL,
+    updated_at timestamp without time zone NOT NULL
+);
+
 
 --
 -- Name: ecto_schema_migrations; Type: TABLE; Schema: public; Owner: -
@@ -77,6 +196,70 @@ CREATE TABLE public.users (
 
 
 --
+-- Name: authors authors_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.authors
+    ADD CONSTRAINT authors_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: book_edition_author_joins book_edition_author_joins_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.book_edition_author_joins
+    ADD CONSTRAINT book_edition_author_joins_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: book_editions book_editions_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.book_editions
+    ADD CONSTRAINT book_editions_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: book_genre_joins book_genre_joins_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.book_genre_joins
+    ADD CONSTRAINT book_genre_joins_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: book_genres book_genres_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.book_genres
+    ADD CONSTRAINT book_genres_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: book_series_author_joins book_series_author_joins_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.book_series_author_joins
+    ADD CONSTRAINT book_series_author_joins_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: book_series book_series_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.book_series
+    ADD CONSTRAINT book_series_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: books books_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.books
+    ADD CONSTRAINT books_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: ecto_schema_migrations ecto_schema_migrations_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -101,6 +284,90 @@ ALTER TABLE ONLY public.users
 
 
 --
+-- Name: book_edition_author_joins_author_id_book_edition_id_index; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX book_edition_author_joins_author_id_book_edition_id_index ON public.book_edition_author_joins USING btree (author_id, book_edition_id);
+
+
+--
+-- Name: book_edition_author_joins_book_edition_id_author_id_index; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX book_edition_author_joins_book_edition_id_author_id_index ON public.book_edition_author_joins USING btree (book_edition_id, author_id);
+
+
+--
+-- Name: book_editions_asin_index; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX book_editions_asin_index ON public.book_editions USING btree (asin);
+
+
+--
+-- Name: book_editions_book_id_hidden_featured_published_at_index; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX book_editions_book_id_hidden_featured_published_at_index ON public.book_editions USING btree (book_id, hidden, featured, published_at);
+
+
+--
+-- Name: book_editions_book_id_hidden_format_published_at_index; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX book_editions_book_id_hidden_format_published_at_index ON public.book_editions USING btree (book_id, hidden, format, published_at);
+
+
+--
+-- Name: book_editions_isbn_index; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX book_editions_isbn_index ON public.book_editions USING btree (isbn);
+
+
+--
+-- Name: book_genre_joins_book_genra_id_book_id_index; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX book_genre_joins_book_genra_id_book_id_index ON public.book_genre_joins USING btree (book_genra_id, book_id);
+
+
+--
+-- Name: book_genre_joins_book_id_book_genra_id_index; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX book_genre_joins_book_id_book_genra_id_index ON public.book_genre_joins USING btree (book_id, book_genra_id);
+
+
+--
+-- Name: book_genres_tag_index; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX book_genres_tag_index ON public.book_genres USING btree (tag);
+
+
+--
+-- Name: book_series_author_joins_author_id_book_series_id_index; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX book_series_author_joins_author_id_book_series_id_index ON public.book_series_author_joins USING btree (author_id, book_series_id);
+
+
+--
+-- Name: book_series_author_joins_book_series_id_author_id_index; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX book_series_author_joins_book_series_id_author_id_index ON public.book_series_author_joins USING btree (book_series_id, author_id);
+
+
+--
+-- Name: books_book_series_id_hidden_order_index; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX books_book_series_id_hidden_order_index ON public.books USING btree (book_series_id, hidden, "order");
+
+
+--
 -- Name: user_credentials_user_id_index; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -122,6 +389,70 @@ CREATE UNIQUE INDEX users_username_index ON public.users USING btree (username);
 
 
 --
+-- Name: book_edition_author_joins book_edition_author_joins_author_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.book_edition_author_joins
+    ADD CONSTRAINT book_edition_author_joins_author_id_fkey FOREIGN KEY (author_id) REFERENCES public.authors(id);
+
+
+--
+-- Name: book_edition_author_joins book_edition_author_joins_book_edition_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.book_edition_author_joins
+    ADD CONSTRAINT book_edition_author_joins_book_edition_id_fkey FOREIGN KEY (book_edition_id) REFERENCES public.book_editions(id);
+
+
+--
+-- Name: book_editions book_editions_book_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.book_editions
+    ADD CONSTRAINT book_editions_book_id_fkey FOREIGN KEY (book_id) REFERENCES public.books(id);
+
+
+--
+-- Name: book_genre_joins book_genre_joins_book_genra_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.book_genre_joins
+    ADD CONSTRAINT book_genre_joins_book_genra_id_fkey FOREIGN KEY (book_genra_id) REFERENCES public.book_genres(id);
+
+
+--
+-- Name: book_genre_joins book_genre_joins_book_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.book_genre_joins
+    ADD CONSTRAINT book_genre_joins_book_id_fkey FOREIGN KEY (book_id) REFERENCES public.books(id);
+
+
+--
+-- Name: book_series_author_joins book_series_author_joins_author_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.book_series_author_joins
+    ADD CONSTRAINT book_series_author_joins_author_id_fkey FOREIGN KEY (author_id) REFERENCES public.authors(id);
+
+
+--
+-- Name: book_series_author_joins book_series_author_joins_book_series_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.book_series_author_joins
+    ADD CONSTRAINT book_series_author_joins_book_series_id_fkey FOREIGN KEY (book_series_id) REFERENCES public.book_series(id);
+
+
+--
+-- Name: books books_book_series_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.books
+    ADD CONSTRAINT books_book_series_id_fkey FOREIGN KEY (book_series_id) REFERENCES public.book_series(id);
+
+
+--
 -- Name: user_credentials user_credentials_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -133,6 +464,7 @@ ALTER TABLE ONLY public.user_credentials
 -- PostgreSQL database dump complete
 --
 
-\unrestrict epc76EWn1fgh9LQORwiIEhHrUKnJA7VkAtkriCsTmNMRlDhOxsuS8wQKbw3oQb3
+\unrestrict 17XQ6RmqK1yvMAmqTgc4NZxt3jZ6pEGzTtJANITJUNrvfcx85ElVgpQr3YuXlcC
 
 INSERT INTO public."ecto_schema_migrations" (version) VALUES (20261218013131);
+INSERT INTO public."ecto_schema_migrations" (version) VALUES (20261224004053);
