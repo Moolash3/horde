@@ -28,7 +28,14 @@ defmodule Horde.UserCredential do
     timestamps(type: :utc_datetime_usec)
   end
 
-  @spec create_changeset(params :: map()) :: Ecto.Changeset.t()
+  @spec create_changeset(
+          params :: %{
+            required(:user_id) => String.t(),
+            required(:key_id) => String.t(),
+            required(:cose_key) => String.t(),
+            optional(:aaguid) => String.t()
+          }
+        ) :: Ecto.Changeset.t()
   def create_changeset(params) when is_map(params) do
     %__MODULE__{}
     |> Ecto.Changeset.cast(params, [:user_id, :key_id, :cose_key, :aaguid])
