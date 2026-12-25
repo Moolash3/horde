@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict 17XQ6RmqK1yvMAmqTgc4NZxt3jZ6pEGzTtJANITJUNrvfcx85ElVgpQr3YuXlcC
+\restrict 4pBT5Yxhkm6lO0pmBZwtqkafip0aiR9S1WnSbauIdNck4eo3wVWJmU6PfwS6fUa
 
 -- Dumped from database version 19.0
 -- Dumped by pg_dump version 19.0 (Ubuntu 19.0-2.pgdg24.04+1)
@@ -73,6 +73,7 @@ CREATE TABLE public.book_editions (
     id uuid NOT NULL,
     book_id uuid NOT NULL,
     title character varying(255) NOT NULL,
+    description text,
     format integer DEFAULT 1 NOT NULL,
     page_count numeric,
     published_at timestamp without time zone,
@@ -146,8 +147,6 @@ CREATE TABLE public.books (
     id uuid NOT NULL,
     book_series_id uuid,
     title character varying(255) NOT NULL,
-    description text,
-    short_description character varying(255),
     published_at timestamp without time zone,
     "order" numeric,
     hidden boolean DEFAULT false NOT NULL,
@@ -464,7 +463,7 @@ ALTER TABLE ONLY public.user_credentials
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 17XQ6RmqK1yvMAmqTgc4NZxt3jZ6pEGzTtJANITJUNrvfcx85ElVgpQr3YuXlcC
+\unrestrict 4pBT5Yxhkm6lO0pmBZwtqkafip0aiR9S1WnSbauIdNck4eo3wVWJmU6PfwS6fUa
 
 INSERT INTO public."ecto_schema_migrations" (version) VALUES (20261218013131);
 INSERT INTO public."ecto_schema_migrations" (version) VALUES (20261224004053);
