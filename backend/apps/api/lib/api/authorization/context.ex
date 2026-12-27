@@ -19,7 +19,6 @@ defmodule Api.Authorization.Context do
   ]
 
   @type t() :: %__MODULE__{
-          features: list(module()),
           permissions: list(module()),
           request: %{
             required(:id) => String.t()
@@ -75,6 +74,22 @@ defmodule Api.Authorization.Context do
   defp user(nil), do: nil
 
   @doc """
+  This is used to set the scope of the context
+
+  In the cases where a dynamic scope is required, the scope can be reconfigured
+  here to have a new set of permissions and features.
+  """
+  @spec set_scope(context :: t(), scope :: Scope.t()) :: t()
+  def set_scope(%__MODULE__{} = context, scope) when is_struct(scope) do
+    %{
+      context
+      | scope: scope,
+        features: features(scope),
+        permissions: []
+    }
+  end
+
+  @doc """
   This is used to lookup and set the scope of the context
 
   In the cases where a dynamic scope is required, the scope can be reconfigured
@@ -83,6 +98,24 @@ defmodule Api.Authorization.Context do
   @spec set_scope(context :: t(), scope_type :: atom(), scope_id :: String.t()) :: t()
   def set_scope(%__MODULE__{} = context, scope_type, scope_id) do
     scope = Scope.get(scope_type, scope_id)
+
+    %{
+      context
+      | scope: scope,
+        features: features(scope),
+        permissions: []
+    }
+  end
+
+  @doc """
+  This is used to lookup and set the scope of the context via another resource
+
+  In the cases where a dynamic scope is required, the scope can be reconfigured
+  here to have a new set of permissions and features.
+  """
+  @spec set_scope(context :: t(), scope_type :: atom(), scope_id :: String.t()) :: t()
+  def set_scope(%__MODULE__{} = context, scope_type, resource_type, resource_id) do
+    scope = Scope.get(scope_type, resource_type, resource_id)
 
     %{
       context

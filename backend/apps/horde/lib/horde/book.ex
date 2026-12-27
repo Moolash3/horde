@@ -30,6 +30,9 @@ defmodule Horde.Book do
     has_many(:book_genre_joins, Horde.BookGenreJoin)
     has_many(:book_genres, through: [:book_genre_joins, :book_genre])
 
+    has_many(:book_editions, Horde.BookEdition)
+    has_many(:public_book_editions, Horde.BookEdition, where: [hidden: false])
+
     timestamps(type: :utc_datetime_usec)
   end
 
