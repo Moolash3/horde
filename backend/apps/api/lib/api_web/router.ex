@@ -14,6 +14,10 @@ defmodule ApiWeb.Router do
     plug(CORSPlug, origin: &Horde.Cors.origin/0)
   end
 
+  pipeline :graphql do
+    plug(Api.Graphql.Absinthe.RejectBatch)
+  end
+
   scope "/auth", ApiWeb do
     pipe_through([:browser, :api])
 
@@ -48,5 +52,26 @@ defmodule ApiWeb.Router do
       live_dashboard("/dashboard", metrics: ApiWeb.Telemetry)
       forward("/mailbox", Plug.Swoosh.MailboxPreview)
     end
+
+    scope "/gql" do
+      pipe_through([:api])
+
+      forward(
+        "/graphiql",
+        Absinthe.Plug.GraphiQL,
+        schema: Api.Graphql.Schema,
+        json_codec: Util.JSON,
+        interface: :simple
+      )
+    end
+  end
+
+  scope "/gql" do
+    pipe_through([:api, :graphql])
+
+    forward("/", Absinthe.Plug,
+      schema: Api.Graphql.Schema,
+      json_codec: Util.JSON
+    )
   end
 end

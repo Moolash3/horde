@@ -17,9 +17,7 @@ defmodule Api.Authorization.Scope do
 
   require Ecto.Query
 
-  @type t() ::
-          Horde.User.t()
-          | nil
+  @type t() :: Horde.User.t() | nil
 
   @scopes [
     Horde.User,
@@ -73,6 +71,25 @@ defmodule Api.Authorization.Scope do
     end
   end
 
+  @doc """
+  Gets the Authorization Scope for a given type and id
+
+  ## Example
+
+  Given an type of `:user` and a resource_type of Horde.BookReview, and an id of
+  `"ca4b39c5-dcef-4997-ad6c-5cc041d76c72"`:
+
+  The scope would be the user association of the Horde.BookReview that has an
+  id of "ca4b39c5-dcef-4997-ad6c-5cc041d76c72".
+  """
+  @spec get(type :: atom() | String.t(), resource_type :: atom(), id :: String.t()) :: t()
+  def get(type, resource_type, id) do
+    with {:ok, type} <- validate_type(type),
+         {:ok, id} <- validate_id(id) do
+      load_scope(type, resource_type, id)
+    end
+  end
+
   defp extract_scope_header(%Plug.Conn{} = conn) do
     case Plug.Conn.get_req_header(conn, "x-horde-scope") do
       [header] when is_binary(header) ->
@@ -109,6 +126,16 @@ defmodule Api.Authorization.Scope do
       {:ok, uuid} -> {:ok, uuid}
       :error -> nil
     end
+  end
+
+  defp load_scope(scope, resource, id)
+       when scope == Horde.User and is_atom(resource) and is_binary(id) do
+    resource
+    |> Ecto.Query.from()
+    |> Ecto.Query.join(:inner, [r], s in assoc(r, :user), as: :scope)
+    |> Ecto.Query.select([scope: s], s)
+    |> Ecto.Query.where([r], r.id == ^id)
+    |> Horde.Repo.one()
   end
 
   defp load_scope(scope, id) when is_atom(scope) and is_binary(id) do
