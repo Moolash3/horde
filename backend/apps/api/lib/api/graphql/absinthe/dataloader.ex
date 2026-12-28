@@ -30,7 +30,7 @@ defmodule Api.Graphql.Absinthe.Dataloader do
       end
 
       def plugins() do
-        case Tiltify.Url.host() == "tiltify.com" do
+        case Horde.Url.host() == "horde.ing" do
           true ->
             [Absinthe.Middleware.Dataloader, IntrospectionDisable] ++ Absinthe.Plugin.defaults()
 

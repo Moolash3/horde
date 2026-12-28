@@ -55,13 +55,13 @@ defmodule Horde.Repo.Migrations.AddBooksTable do
     create table(:book_genre_joins, primary_key: false) do
       add(:id, :uuid, primary_key: true)
       add(:book_id, references(:books, type: :uuid), null: false)
-      add(:book_genra_id, references(:book_genres, type: :uuid), null: false)
+      add(:book_genre_id, references(:book_genres, type: :uuid), null: false)
 
       timestamps(type: :utc_datetime_usec)
     end
 
-    create(index(:book_genre_joins, [:book_genra_id, :book_id]))
-    create(index(:book_genre_joins, [:book_id, :book_genra_id]))
+    create(index(:book_genre_joins, [:book_genre_id, :book_id]))
+    create(index(:book_genre_joins, [:book_id, :book_genre_id]))
 
     create table(:book_editions, primary_key: false) do
       add(:id, :uuid, primary_key: true)

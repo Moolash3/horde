@@ -1,6 +1,6 @@
 defmodule ApiWeb.Plugs.Session do
   @moduledoc """
-  Global Tiltify Session Configuration
+  Global Horde Session Configuration
 
   This Plug wraps Plug.Session so that the cookie's domain key and secure
   attributes can be configured at runtime.
