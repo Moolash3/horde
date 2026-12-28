@@ -6,7 +6,7 @@ defmodule Horde.BookGenreJoin do
   @type t() :: %__MODULE__{
           id: String.t(),
           book: Horde.BookSeries.t(),
-          book_genre: Horde.BookGenra.t(),
+          book_genre: Horde.BookGenre.t(),
           inserted_at: DateTime.t(),
           updated_at: DateTime.t()
         }
@@ -25,15 +25,15 @@ defmodule Horde.BookGenreJoin do
   @spec create_changeset(
           params :: %{
             required(:book_id) => String.t(),
-            required(:book_genra_id) => String.t()
+            required(:book_genre_id) => String.t()
           }
         ) :: Ecto.Changeset.t()
   def create_changeset(params) do
     %__MODULE__{}
     |> Ecto.Changeset.cast(params, [
       :book_id,
-      :book_genra_id
+      :book_genre_id
     ])
-    |> Ecto.Changeset.validate_required([:book_id, :book_genra_id])
+    |> Ecto.Changeset.validate_required([:book_id, :book_genre_id])
   end
 end

@@ -11,13 +11,26 @@ defmodule Api.Graphql.Book.Resolvers do
     Horde.Book.Repo.Okable.get_public(id)
   end
 
+  @spec genres(
+          book :: Horde.Book.t(),
+          args :: term(),
+          resolution :: Absinthe.Resolution.t()
+        ) :: {:ok, list(String.t()) | []}
+  def genres(%Horde.Book{} = book, _args, %Absinthe.Resolution{}) do
+    book
+    |> Ecto.assoc(:book_genres)
+    |> Ecto.Query.select([bg], bg.tag)
+    |> Horde.Repo.all()
+    |> then(&{:ok, &1})
+  end
+
   @spec featured_edition(
           book :: Horde.Book.t(),
           args :: term(),
           resolution :: Absinthe.Resolution.t()
         ) :: {:ok, Horde.BookEdition.t()} | {:error, 404}
   def featured_edition(%Horde.Book{} = book, _args, %Absinthe.Resolution{}) do
-    Hode.BookEdition
+    Horde.BookEdition
     |> Ecto.Query.where([be], be.book_id == ^book.id)
     |> Ecto.Query.where([be], be.hidden == false)
     |> Ecto.Query.where([be], be.featured == true)

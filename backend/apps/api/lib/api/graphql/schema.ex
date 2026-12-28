@@ -15,15 +15,17 @@ defmodule Api.Graphql.Schema do
   import_types(Api.Graphql.Author.Types)
   import_types(Api.Graphql.Book.Types)
   import_types(Api.Graphql.BookEdition.Types)
+  import_types(Api.Graphql.BookSeries.Types)
 
   query do
     import_fields(:author_queries)
     import_fields(:book_queries)
     import_fields(:book_edition_queries)
+    import_fields(:book_series_queries)
   end
 
-  mutation do
-  end
+  #  mutation do
+  # end
 
   def middleware(middleware, _field, _object) do
     middleware ++ [Api.Graphql.Middleware.FormatErrors]

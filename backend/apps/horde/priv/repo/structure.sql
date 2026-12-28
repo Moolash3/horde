@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict 4pBT5Yxhkm6lO0pmBZwtqkafip0aiR9S1WnSbauIdNck4eo3wVWJmU6PfwS6fUa
+\restrict lbmpM4havMaRiqf63Ov1CR7ciyDsfdnYXePvcJ2gHzGLyrHTizNCr0rhYYp0kuS
 
 -- Dumped from database version 19.0
 -- Dumped by pg_dump version 19.0 (Ubuntu 19.0-2.pgdg24.04+1)
@@ -96,7 +96,7 @@ CREATE TABLE public.book_editions (
 CREATE TABLE public.book_genre_joins (
     id uuid NOT NULL,
     book_id uuid NOT NULL,
-    book_genra_id uuid NOT NULL,
+    book_genre_id uuid NOT NULL,
     inserted_at timestamp without time zone NOT NULL,
     updated_at timestamp without time zone NOT NULL
 );
@@ -325,17 +325,17 @@ CREATE INDEX book_editions_isbn_index ON public.book_editions USING btree (isbn)
 
 
 --
--- Name: book_genre_joins_book_genra_id_book_id_index; Type: INDEX; Schema: public; Owner: -
+-- Name: book_genre_joins_book_genre_id_book_id_index; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE INDEX book_genre_joins_book_genra_id_book_id_index ON public.book_genre_joins USING btree (book_genra_id, book_id);
+CREATE INDEX book_genre_joins_book_genre_id_book_id_index ON public.book_genre_joins USING btree (book_genre_id, book_id);
 
 
 --
--- Name: book_genre_joins_book_id_book_genra_id_index; Type: INDEX; Schema: public; Owner: -
+-- Name: book_genre_joins_book_id_book_genre_id_index; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE INDEX book_genre_joins_book_id_book_genra_id_index ON public.book_genre_joins USING btree (book_id, book_genra_id);
+CREATE INDEX book_genre_joins_book_id_book_genre_id_index ON public.book_genre_joins USING btree (book_id, book_genre_id);
 
 
 --
@@ -412,11 +412,11 @@ ALTER TABLE ONLY public.book_editions
 
 
 --
--- Name: book_genre_joins book_genre_joins_book_genra_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+-- Name: book_genre_joins book_genre_joins_book_genre_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.book_genre_joins
-    ADD CONSTRAINT book_genre_joins_book_genra_id_fkey FOREIGN KEY (book_genra_id) REFERENCES public.book_genres(id);
+    ADD CONSTRAINT book_genre_joins_book_genre_id_fkey FOREIGN KEY (book_genre_id) REFERENCES public.book_genres(id);
 
 
 --
@@ -463,7 +463,7 @@ ALTER TABLE ONLY public.user_credentials
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 4pBT5Yxhkm6lO0pmBZwtqkafip0aiR9S1WnSbauIdNck4eo3wVWJmU6PfwS6fUa
+\unrestrict lbmpM4havMaRiqf63Ov1CR7ciyDsfdnYXePvcJ2gHzGLyrHTizNCr0rhYYp0kuS
 
 INSERT INTO public."ecto_schema_migrations" (version) VALUES (20261218013131);
 INSERT INTO public."ecto_schema_migrations" (version) VALUES (20261224004053);

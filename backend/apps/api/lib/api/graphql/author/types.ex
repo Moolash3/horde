@@ -18,6 +18,10 @@ defmodule Api.Graphql.Author.Types do
     field(:name, :string)
     field(:bio, :string)
     field(:type, :author_type)
+
+    connection field(:book_series, node_type: :book_series) do
+      resolve(&Resolvers.book_series/3)
+    end
   end
 
   object :author_queries do

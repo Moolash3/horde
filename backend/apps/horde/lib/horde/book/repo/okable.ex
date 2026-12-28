@@ -40,6 +40,10 @@ defmodule Horde.Book.Repo.Okable do
     end
   end
 
-  defp okable(nil), do: {:error, 404}
-  defp okable(%Horde.Book{} = book), do: {:ok, book}
+  defp okable(%Ecto.Query{} = query) do
+    case Horde.Repo.one(query) do
+      nil -> {:error, 404}
+      %Horde.Book{} = book -> {:ok, book}
+    end
+  end
 end

@@ -17,6 +17,10 @@ defmodule ApiWeb.ConnCase do
 
   use ExUnit.CaseTemplate
 
+  @endpoint ApiWeb.Endpoint
+  import Phoenix.ConnTest
+  use ApiWeb, :verified_routes
+
   using do
     quote do
       # The default endpoint for testing
@@ -55,5 +59,11 @@ defmodule ApiWeb.ConnCase do
     conn
     |> Guardian.Plug.put_current_token(token)
     |> ApiWeb.Plugs.Context.call(nil)
+  end
+
+  def gql(%Plug.Conn{} = conn, params) do
+    conn
+    |> post(~p"/gql", params)
+    |> json_response(200)
   end
 end
