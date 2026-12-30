@@ -14,7 +14,7 @@ defmodule Horde.Author do
             Ecto.Association.NotLoaded.t() | list(Horde.BookEditionAuthorJoin.t()),
           book_editions: Ecto.Association.NotLoaded.t() | list(Horde.BookEdition.t()),
           book_series_author_joins:
-            Ecto.Association.NotLoaded.t() | list(Horde.BookSeriesAuthorJoins.t()),
+            Ecto.Association.NotLoaded.t() | list(Horde.BookSeriesAuthorJoin.t()),
           book_series: Ecto.Association.NotLoaded.t() | list(Horde.BookSeries.t()),
           inserted_at: DateTime.t(),
           updated_at: DateTime.t()

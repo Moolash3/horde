@@ -16,7 +16,7 @@ defmodule Horde.UserFactory do
           attrs :: %{
             optional(atom()) => term()
           }
-        ) :: Horde.Factory.t()
+        ) :: Horde.User.t()
   def user_factory(attrs) do
     %Horde.User{}
     |> Kernel.struct(defaults())

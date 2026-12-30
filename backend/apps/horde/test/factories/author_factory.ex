@@ -16,7 +16,7 @@ defmodule Horde.AuthorFactory do
           attrs :: %{
             optional(atom()) => term()
           }
-        ) :: Horde.Factory.t()
+        ) :: Horde.Author.t()
   def author_factory(attrs) do
     %Horde.Author{}
     |> Kernel.struct(defaults())
@@ -44,7 +44,7 @@ defmodule Horde.AuthorFactory do
           attrs :: %{
             optional(atom()) => term()
           }
-        ) :: Horde.Factory.t()
+        ) :: Horde.BookSeriesAuthorJoin.t()
   def book_series_author_join_factory(attrs) do
     %Horde.BookSeriesAuthorJoin{}
     |> Kernel.struct(%{
@@ -68,7 +68,7 @@ defmodule Horde.AuthorFactory do
           attrs :: %{
             optional(atom()) => term()
           }
-        ) :: Horde.Factory.t()
+        ) :: Horde.BookEditionAuthorJoin.t()
   def book_edition_author_join_factory(attrs) do
     %Horde.BookEditionAuthorJoin{}
     |> Kernel.struct(%{
@@ -83,7 +83,7 @@ defmodule Horde.AuthorFactory do
           struct :: Horde.BookEdition.t() | Horde.BookSeries.t(),
           join_attrs :: map()
         ) ::
-          Horde.Book.t()
+          Horde.BookEdition.t() | Horde.BookSeries.t()
   def with_author_join(struct, join_attrs \\ %{})
 
   def with_author_join(
@@ -92,7 +92,7 @@ defmodule Horde.AuthorFactory do
       ) do
     attrs = Map.put(join_attrs, :book_edition, book_edition)
 
-    Horde.Factory.insert(:book_series_author_join, attrs)
+    Horde.Factory.insert(:book_edition_author_join, attrs)
 
     Horde.Repo.preload(book_edition, :authors)
   end
