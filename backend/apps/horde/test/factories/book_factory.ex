@@ -16,7 +16,7 @@ defmodule Horde.BookFactory do
           attrs :: %{
             optional(atom()) => term()
           }
-        ) :: Horde.Factory.t()
+        ) :: Horde.Book.t()
   def book_factory(attrs) do
     %Horde.Book{}
     |> Kernel.struct(defaults())

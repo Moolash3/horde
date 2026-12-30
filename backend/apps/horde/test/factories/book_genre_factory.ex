@@ -16,7 +16,7 @@ defmodule Horde.BookGenreFactory do
           attrs :: %{
             optional(atom()) => term()
           }
-        ) :: Horde.Factory.t()
+        ) :: Horde.BookGenre.t()
   def book_genre_factory(attrs) do
     %Horde.BookGenre{}
     |> Kernel.struct(defaults())
@@ -42,7 +42,7 @@ defmodule Horde.BookGenreFactory do
           attrs :: %{
             optional(atom()) => term()
           }
-        ) :: Horde.Factory.t()
+        ) :: Horde.BookGenreJoin.t()
   def book_genre_join_factory(attrs) do
     %Horde.BookGenreJoin{}
     |> Kernel.struct(%{

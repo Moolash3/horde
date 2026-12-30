@@ -11,7 +11,7 @@ defmodule Backend.MixProject do
       test_paths: test_paths(),
       test_coverage: [tool: ExCoveralls],
       listeners: [Phoenix.CodeReloader],
-      hex: hex_audit(),
+      hex: hex_audit()
     ]
   end
 
@@ -29,11 +29,11 @@ defmodule Backend.MixProject do
     ]
   end
 
-    defp test_paths do
+  defp test_paths do
     "apps/*/test" |> Path.wildcard() |> Enum.sort()
   end
 
-    defp aliases do
+  defp aliases do
     [
       compile: ["compile --warnings-as-errors"],
       "ecto.migrate": [
@@ -49,7 +49,7 @@ defmodule Backend.MixProject do
     ]
   end
 
-    defp hex_audit do
+  defp hex_audit do
     [
       ignore_advisories: [
         # cloak and cloak_ecto, no patched release exists. Our only cipher is

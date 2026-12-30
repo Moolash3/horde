@@ -16,7 +16,7 @@ defmodule Horde.BookSeriesFactory do
           attrs :: %{
             optional(atom()) => term()
           }
-        ) :: Horde.Factory.t()
+        ) :: Horde.BookSeries.t()
   def book_series_factory(attrs) do
     %Horde.BookSeries{}
     |> Kernel.struct(defaults())
@@ -30,7 +30,7 @@ defmodule Horde.BookSeriesFactory do
   end
 
   @spec with_book(book_series :: Horde.BookSeries.t(), book_attrs :: map()) ::
-          Horde.Book.t()
+          Horde.BookSeries.t()
   def with_book(book_series, book_attrs \\ %{})
 
   def with_book(

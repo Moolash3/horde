@@ -20,9 +20,12 @@ defmodule Api.Graphql.Notation.Image do
   Absinthe Resolver for an image
   """
   @spec image(parent :: struct(), key :: atom(), resolution :: Absinthe.Resolution.t()) :: image()
-  def image(%_struct{} = parent, key, %Absinthe.Resolution{}) do
+  def image(%_struct{} = _parent, _key, %Absinthe.Resolution{}) do
     %{}
-    |> Map.put(:value, Map.get(parent, key))
+    |> Map.put(:alt, "alt")
+    |> Map.put(:src, "src")
+    |> Map.put(:height, 100)
+    |> Map.put(:width, 100)
     |> then(&{:ok, &1})
   end
 end

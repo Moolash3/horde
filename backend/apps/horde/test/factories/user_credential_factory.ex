@@ -16,7 +16,7 @@ defmodule Horde.UserCredentialFactory do
           attrs :: %{
             optional(atom()) => term()
           }
-        ) :: Horde.Factory.t()
+        ) :: Horde.UserCredential.t()
   def user_credential_factory(attrs) do
     %Horde.UserCredential{}
     |> Kernel.struct(defaults())

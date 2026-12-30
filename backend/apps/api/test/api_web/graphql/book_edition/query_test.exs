@@ -5,15 +5,18 @@ defmodule ApiWeb.Graphql.BookEdition.QueryTest do
   query BookEdition($id: ID!) {
     bookEdition(id: $id) {
       id
-      name
-      bio
-      type
-      bookSeries(first: 10) {
-        edges {
-          node {
-            id
-          }
-        }
+      title
+      description
+      pageCount
+      publishedAt
+      publishedBy
+      isbn
+      asin
+      language
+      featured
+      format
+      authors {
+        id
       }
     }
   }
@@ -26,7 +29,7 @@ defmodule ApiWeb.Graphql.BookEdition.QueryTest do
 
     assert %{
              "data" => %{
-               "author" => nil
+               "bookEdition" => nil
              },
              "errors" => [
                %{
@@ -46,7 +49,7 @@ defmodule ApiWeb.Graphql.BookEdition.QueryTest do
 
     assert %{
              "data" => %{
-               "author" => nil
+               "bookEdition" => nil
              },
              "errors" => [
                %{
@@ -59,60 +62,83 @@ defmodule ApiWeb.Graphql.BookEdition.QueryTest do
              |> gql(%{query: @query, variables: variables})
   end
 
-  test "valid uuid returns author", %{conn: conn} do
-    author = insert(:author)
+  test "valid uuid returns book_edition", %{conn: conn} do
+    book_edition = insert(:book_edition)
 
     variables = %{
-      id: author.id
+      id: book_edition.id
     }
 
     assert %{
              "data" => %{
-               "author" => %{
+               "bookEdition" => %{
                  "id" => id,
-                 "name" => name,
-                 "bio" => bio,
-                 "type" => "WRITER"
+                 "title" => title,
+                 "description" => description,
+                 "pageCount" => page_count,
+                 "publishedAt" => published_at,
+                 "publishedBy" => published_by,
+                 "isbn" => isbn,
+                 "asin" => asin,
+                 "language" => language,
+                 "featured" => true,
+                 "format" => "PHYSICAL"
                }
              }
            } =
              conn
              |> gql(%{query: @query, variables: variables})
 
-    assert id == author.id
-    assert name == author.name
-    assert bio == author.bio
+    assert id == book_edition.id
+    assert title == book_edition.title
+    assert description == book_edition.description
+    assert Decimal.new(page_count) == book_edition.page_count
+    assert published_at == DateTime.to_iso8601(book_edition.published_at)
+    assert published_by == book_edition.published_by
+    assert isbn == book_edition.isbn
+    assert asin == book_edition.asin
+    assert language == book_edition.language
   end
 
-  test "returns book_series", %{conn: conn} do
+  test "returns authors", %{conn: conn} do
     author = insert(:author)
-    insert(:book_series) |> with_author_join(%{author: author})
-    insert(:book_series) |> with_author_join(%{author: author})
+    book_edition = insert(:book_edition) |> with_author_join(%{author: author})
 
     variables = %{
-      id: author.id
+      id: book_edition.id
     }
 
     assert %{
              "data" => %{
-               "author" => %{
+               "bookEdition" => %{
                  "id" => id,
-                 "name" => name,
-                 "bio" => bio,
-                 "type" => "WRITER",
-                 "bookSeries" => %{
-                   "edges" => edges
-                 }
+                 "title" => title,
+                 "description" => description,
+                 "pageCount" => page_count,
+                 "publishedAt" => published_at,
+                 "publishedBy" => published_by,
+                 "isbn" => isbn,
+                 "asin" => asin,
+                 "language" => language,
+                 "featured" => true,
+                 "format" => "PHYSICAL",
+                 "authors" => authors
                }
              }
            } =
              conn
              |> gql(%{query: @query, variables: variables})
 
-    assert id == author.id
-    assert name == author.name
-    assert bio == author.bio
+    assert id == book_edition.id
+    assert title == book_edition.title
+    assert description == book_edition.description
+    assert Decimal.new(page_count) == book_edition.page_count
+    assert published_at == DateTime.to_iso8601(book_edition.published_at)
+    assert published_by == book_edition.published_by
+    assert isbn == book_edition.isbn
+    assert asin == book_edition.asin
+    assert language == book_edition.language
 
-    assert Enum.count(edges) == 2
+    assert Enum.count(authors) == 1
   end
 end
