@@ -17,6 +17,7 @@ defmodule Horde.BookEdition do
           cover: String.t() | nil,
           featured: boolean(),
           hidden: boolean(),
+          book: Ecto.Association.NotLoaded.t() | Horde.Book.t(),
           book_edition_author_joins:
             Ecto.Association.NotLoaded.t() | list(Horde.BookEditionAuthorJoin.t()),
           authors: Ecto.Association.NotLoaded.t() | list(Horde.Author.t()),
