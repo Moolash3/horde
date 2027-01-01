@@ -15,6 +15,16 @@ services:
       - '6379:6379'
     volumes:
       - 'valkey_data:/bitnami/valkey/data'
+  meilisearch:
+    image: 'getmeili/meilisearch:v1.60.2'
+    ports:
+      - '7700:7700'
+    volumes:
+      - meilisearch_data:/meili_data
+    environment:
+      - MEILI_NO_ANALYTICS=true
+      - MEILISEARCH_ENDPOINT=http://localhost:7700
+      - MEILISEARCH_API_KEY=kXGs1I3kTGiskq0ygn8MuO5Fq-wYmeL-r-orn1Nr_3g
   api:
     build:
       context: './backend'
@@ -34,16 +44,7 @@ services:
       - PORT=4100
     ports:
       - '4100:4100' # api
-  meilisearch:
-    image: 'getmeili/meilisearch:v1.60.1'
-    ports:
-      - '7700:7700'
-    volumes:
-      - meilisearch_data:/meili_data
-    environment:
-      - MEILI_NO_ANALYTICS=true
-      - MEILISEARCH_ENDPOINT=http://localhost:7700
-      - MEILISEARCH_API_KEY=kXGs1I3kTGiskq0ygn8MuO5Fq-wYmeL-r-orn1Nr_3g
+      - '4117:4117' # hoa
 
 volumes:
   db_data:

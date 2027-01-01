@@ -1,15 +1,17 @@
 defmodule Search.Documents.BookEdition do
   @moduledoc """
-  Search document for books 
+  Search document for book editions
   """
 
   @spec encode(book_edition :: Horde.BookEdition.t()) :: map()
-  def encode(%Horde.BookEdition{} = book_edition) do
+  def encode(%Horde.BookEdition{authors: authors} = book_edition) do
     %{
       asin: book_edition.asin,
-      authors: [],
+      authors: Enum.map(authors, fn author -> author.name end),
+      book_id: book_edition.book_id,
+      cover: book_edition.cover,
       description: String.slice(book_edition, 0, 50),
-      featured: book_edition.featured,
+      format: Atom.to_string(book_edition.format),
       id: book_edition.id,
       isbn: book_edition.isbn,
       title: book_edition.title,
@@ -17,24 +19,18 @@ defmodule Search.Documents.BookEdition do
     }
   end
 
-  @fact_attributes [
-    "amount_raised",
+  @book_edition_attributes [
+    "asin",
+    "authors",
+    "cover",
     "description",
-    "fact_ids",
-    "facts",
+    "format",
     "id",
-    "owner",
-    "name",
-    "status",
-    "team",
-    "total_amount_raised",
-    "usage_type",
-    "user"
+    "isbn",
+    "title",
+    "updated_at"
   ]
 
   @spec selectable_attributes() :: list()
-  def selectable_attributes(), do: @fact_attributes
-
-  @spec selectable_attributes(has_permission :: :ok | {:error, String.t()}) :: list()
-  def selectable_attributes(_has_permission), do: @fact_attributes
+  def selectable_attributes(), do: @book_edition_attributes
 end

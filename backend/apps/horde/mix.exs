@@ -54,6 +54,7 @@ defmodule Horde.MixProject do
       {:gettext, "~> 1.0"},
       {:httpoison, "~> 3.0"},
       {:joken, "~> 2.6"},
+      {:oban, "~> 2.24.3"},
       {:postgrex, "~> 0.23.0"},
       {:redix, "~> 1.10.0"},
       {:swoosh, "~> 1.30"},

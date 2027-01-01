@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict lbmpM4havMaRiqf63Ov1CR7ciyDsfdnYXePvcJ2gHzGLyrHTizNCr0rhYYp0kuS
+\restrict ytrEFutEfdBFzFvzlPX7uUZZfAojFhwVdzDgrWgcODjmhUX2XcRo5IQEdDE2mGW
 
 -- Dumped from database version 19.0
 -- Dumped by pg_dump version 19.0 (Ubuntu 19.0-2.pgdg24.04+1)
@@ -463,7 +463,7 @@ ALTER TABLE ONLY public.user_credentials
 -- PostgreSQL database dump complete
 --
 
-\unrestrict lbmpM4havMaRiqf63Ov1CR7ciyDsfdnYXePvcJ2gHzGLyrHTizNCr0rhYYp0kuS
+\unrestrict ytrEFutEfdBFzFvzlPX7uUZZfAojFhwVdzDgrWgcODjmhUX2XcRo5IQEdDE2mGW
 
 INSERT INTO public."ecto_schema_migrations" (version) VALUES (20261218013131);
 INSERT INTO public."ecto_schema_migrations" (version) VALUES (20261224004053);
