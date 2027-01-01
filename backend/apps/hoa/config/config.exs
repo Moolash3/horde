@@ -2,6 +2,7 @@ import Config
 
 config :hoa, Oban,
   notifier: Oban.Notifiers.Postgres,
+  engine: Oban.Engines.Basic,
   repo: Horde.Repo,
   lifeline: Oban.Lifeline,
   pruner: Oban.Pruner,
