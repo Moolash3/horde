@@ -38,6 +38,7 @@ defmodule Api.MixProject do
       {:external, in_umbrella: true},
       {:horde, in_umbrella: true},
       {:rate_limit, in_umbrella: true},
+      {:search, in_umbrella: true},
       {:util, in_umbrella: true},
       {:absinthe, "1.14.2"},
       {:absinthe_plug, "~> 1.6.1"},

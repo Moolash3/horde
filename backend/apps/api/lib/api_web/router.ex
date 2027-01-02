@@ -12,10 +12,17 @@ defmodule ApiWeb.Router do
   pipeline :api do
     plug(:accepts, ["json"])
     plug(CORSPlug, origin: &Horde.Cors.origin/0)
+    plug(ApiWeb.Plugs.RouteError)
   end
 
   pipeline :graphql do
     plug(Api.Graphql.Absinthe.RejectBatch)
+  end
+
+  pipeline :search do
+    plug(:accepts, ["json"])
+    plug(CORSPlug, origin: &Horde.Cors.origin/0)
+    plug(ApiWeb.Plugs.RouteError)
   end
 
   scope "/auth", ApiWeb do
@@ -33,8 +40,11 @@ defmodule ApiWeb.Router do
     post("/logout", LogoutController, :index)
   end
 
-  scope "/api", ApiWeb do
-    pipe_through(:api)
+  scope "/search" do
+    pipe_through([:search])
+
+    post("/multi-search", ApiWeb.SearchController, :search)
+    options("/multi-search", ApiWeb.SearchController, :search)
   end
 
   # Enable LiveDashboard and Swoosh mailbox preview in development
