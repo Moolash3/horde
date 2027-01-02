@@ -18,6 +18,7 @@ defmodule Horde.User do
   schema "users" do
     field(:email, :string, redact: true)
     field(:username, :string)
+    field(:deleted_at, :utc_datetime_usec)
 
     has_many(:user_credentials, Horde.UserCredential)
 

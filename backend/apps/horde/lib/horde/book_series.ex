@@ -21,7 +21,8 @@ defmodule Horde.BookSeries do
   schema "book_series" do
     field(:title, :string)
 
-    has_many(:books, Horde.Book)
+    has_many(:all_books, Horde.Book)
+    has_many(:books, Horde.Book, where: [hidden: false])
 
     has_many(:book_series_author_joins, Horde.BookSeriesAuthorJoin)
     has_many(:authors, through: [:book_series_author_joins, :author])
